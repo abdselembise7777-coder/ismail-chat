@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-readex-arabic), var(--font-readex-latin), "Segoe UI", Tahoma, sans-serif;
+  --font-display: var(--font-rakkas), var(--font-readex-arabic), var(--font-readex-latin), sans-serif;
+}
+
+/* The palette is the hoopoe itself: apricot feathers, black-and-white wing bars, and the sky behind. */
+@theme {
+  --color-sky: #6fc7d3;
+  --color-sky-deep: #0b6b7a;
+  --color-mist: #eaf3f5;
+  --color-line: #d3e1e5;
+  --color-edge: #7d9097;
+  --color-ink: #12181a;
+  --color-ink-soft: #2f3b40;
+  --color-soft: #506167;
+  --color-apricot: #f28c4d;
+  --color-apricot-strong: #e87c39;
+  --color-apricot-tint: #ffdcc3;
+  --color-danger: #b3261e;
+  --color-danger-strong: #8f1d17;
+  --color-danger-tint: #fdeceb;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white font-sans text-base text-ink antialiased;
+  }
+
+  ::selection {
+    background: var(--color-apricot);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sky-deep);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-edge) 55%, transparent) transparent;
+  }
+
+  dialog::backdrop {
+    background: rgb(18 24 26 / 0.5);
+  }
+
+  /* Browsers without popover support would otherwise show every menu at once. */
+  @supports not selector(:popover-open) {
+    [popover] {
+      display: none;
+    }
+  }
+}
+
+/* One line with an ellipsis. Only the sides are clipped: "overflow: hidden" would also cut off the dots of
+   letters such as ي, which hang below the line. */
+@utility clip-line {
+  min-width: 0;
+  overflow-x: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* While a kept session is picked up, a short note stands in for the sign-in form. */
+.resuming-note {
+  display: none;
+}
+
+:root[data-resuming] .resuming-note {
+  display: flex;
+}
+
+:root[data-resuming] .sign-in-form {
+  display: none;
+}
+
+/* The crest is folded back when the page loads, then opens once. */
+.crest-feather {
+  transform: rotate(var(--open));
+  animation: crest-open 900ms cubic-bezier(0.2, 1.25, 0.35, 1) 200ms backwards;
+}
+
+@keyframes crest-open {
+  from {
+    transform: rotate(var(--folded));
+  }
+}
+
+.wing-bar {
+  animation: wing-bar 900ms ease-in-out infinite;
+}
+
+@keyframes wing-bar {
+  0%,
+  70%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  35% {
+    transform: scaleY(1);
+  }
+}
+
+.arrive {
+  animation: arrive 180ms ease-out;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* With a mouse, message actions appear on demand. On touch screens they are always there. */
+@media (hover: hover) and (pointer: fine) {
+  .message-tools {
+    opacity: 0;
+    transition: opacity 120ms;
+  }
+
+  .message-row:hover .message-tools,
+  .message-row:focus-within .message-tools,
+  .message-row:has(:popover-open) .message-tools {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crest-feather,
+  .arrive {
+    animation: none;
+  }
+
+  .wing-bar {
+    animation-duration: 2.4s;
+  }
+}
