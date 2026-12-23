@@ -1,0 +1,1 @@
+ALTER TABLE "sessions" ADD COLUMN IF NOT EXISTS "started_in_frame" boolean DEFAULT false NOT NULL;
