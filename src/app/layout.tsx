@@ -8,8 +8,8 @@ const readexPro = Readex_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Ismail Chat",
-  description: "Messaging App",
+  title: "محادثة إسماعيل",
+  description: "تطبيق مراسلة",
 };
 
 export default function RootLayout({
