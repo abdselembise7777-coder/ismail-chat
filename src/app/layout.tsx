@@ -1,4 +1,5 @@
-import type { Metadata, Viewport } from "next";
+
+type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/brand";
